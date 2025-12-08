@@ -1487,10 +1487,12 @@ class PvExcessControl:
     def _force_minimum_runtime(self, inst, current_run_time, avg_excess_power):
         """
         Calculates if the appliance should be force turned on in case the remaining solar production forecast is not fully sufficient to run loads and
-        the appliance ran for appliance_minimum_run_time, but there is still some excess production
+        the appliance ran for appliance_minimum_run_time, but there is still some excess production.
 
-        :param inst:        PVExcesscontrol Class instance
-        :return:            True if remaining production is insufficient but there is still some excess power, false otherwise
+        :param inst:                PVExcesscontrol Class instance
+        :param current_run_time:    Current appliance run time in minutes
+        :param avg_excess_power:    The average excess power available (in watts)
+        :return:                    True if remaining production is insufficient but there is still some excess power, false otherwise
         """
         if inst.appliance_minimum_run_time == 0:
             return False
