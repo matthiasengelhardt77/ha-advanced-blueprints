@@ -238,7 +238,7 @@ def enforce_runtime():
             f"{inst.log_prefix} Ran for {run_time_min:.1f} out of {inst.appliance_minimum_run_time:.1f} minutes minimum runtime, with a deadline scheduled for {inst.appliance_runtime_deadline}. Hence the latest activation time is currently {latest_activation}"
         )
 
-        if remaining_runtime > 0:
+        if remaining_runtime > 0 and now < runtime_deadline:
             if now >= latest_activation:
                 log.info(
                     f"{inst.log_prefix} Minimum runtime not met, turning on appliance to reach charging deadline at {runtime_deadline}."
