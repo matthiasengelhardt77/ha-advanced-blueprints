@@ -1365,7 +1365,7 @@ class PvExcessControl:
                 f"{inst.log_prefix} Adjusting power history by {power_consumption}W due to appliance switch off"
             )
             self._adjust_pwr_history(inst, power_consumption)
-            return power_consumption
+            return max(power_consumption, 1) # return >0 to indicate successful switch off
 
     def automation_activated(self, a_id, s_enabled):
         """
