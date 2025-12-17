@@ -1262,11 +1262,11 @@ class PvExcessControl:
             PvExcessControl.export_history.append(export_avg)
             PvExcessControl.pv_history.append(excess_avg)
             PvExcessControl.load_history.append(load_avg)
-            log.debug(f"Export History: {PvExcessControl.export_history}")
+            log.debug(f"Export History: {[int(round(x)) for x in PvExcessControl.export_history]}")
             log.debug(
-                f"PV Excess (PV Power - Load Power) History: {PvExcessControl.pv_history}"
+                f"PV Excess (PV Power - Load Power) History: {[int(round(x)) for x in PvExcessControl.pv_history]}"
             )
-            log.debug(f"Load History: {PvExcessControl.load_history}")
+            log.debug(f"Load History: {[int(round(x)) for x in PvExcessControl.load_history]}")
             # clear buffer
             PvExcessControl.export_history_buffer = []
             PvExcessControl.pv_history_buffer = []
@@ -1408,25 +1408,25 @@ class PvExcessControl:
 
         # Adjust PV export history - Only if zero feed-in is not active
         if not (PvExcessControl.zero_feed_in):
-            log.debug(f"Export history: {PvExcessControl.export_history}")
+            log.debug(f"Export history: {[int(round(x)) for x in PvExcessControl.export_history]}")
             PvExcessControl.export_history[-inst.appliance_switch_interval :] = [
                 max(0, x + value)  # Prevent negative export values
                 for x in PvExcessControl.export_history[
                     -inst.appliance_switch_interval :
                 ]
             ]
-            log.debug(f"Adjusted export history: {PvExcessControl.export_history}")
+            log.debug(f"Adjusted export history: {[int(round(x)) for x in PvExcessControl.export_history]}")
 
         # Adjust PV excess history
         log.debug(
-            f"PV Excess (solar power - load power) history: {PvExcessControl.pv_history}"
+            f"PV Excess (solar power - load power) history: {[int(round(x)) for x in PvExcessControl.pv_history]}"
         )
         PvExcessControl.pv_history[-inst.appliance_switch_interval :] = [
             x + value
             for x in PvExcessControl.pv_history[-inst.appliance_switch_interval :]
         ]
         log.debug(
-            f"Adjusted PV Excess (solar power - load power) history: {PvExcessControl.pv_history}"
+            f"Adjusted PV Excess (solar power - load power) history: {[int(round(x)) for x in PvExcessControl.pv_history]}"
         )
 
     def _force_charge_battery(self, avg_load_power, kwh_offset: float = 2):
