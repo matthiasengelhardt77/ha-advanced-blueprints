@@ -1522,7 +1522,11 @@ class PvExcessControl:
         :param avg_excess_power:    The average excess power available (in watts)
         :return:                    True if remaining production is insufficient but there is still some excess power, false otherwise
         """
-        if inst.appliance_minimum_run_time == 0:
+
+        # do not enforce if no minimum runtime is defined or the deadline for today is already passed
+        now = datetime.datetime.now()
+        runtime_deadline = datetime.datetime.combine(now.date(), inst.appliance_runtime_deadline)
+        if inst.appliance_minimum_run_time == 0 or now >= runtime_deadline:
             return False
 
         # Calculate remaining appliance power need to meet minimum runtime
@@ -1573,13 +1577,13 @@ class PvExcessControl:
             and current_run_time < inst.appliance_minimum_run_time
         ):
             # If we get here then the appliance is expected to use more
-            # electricity to hit the minimum run time then the solar
+            # electricity to hit the minimum run time than the solar
             # production for the rest of the day
             # So we want to run if there is any excess power, otherwise we
             # have to run later at night
             if avg_excess_power > 0:
                 log.debug(
-                    f"{inst.log_prefix} Turning/keeping appliance on to meet minimum runtime as there is some excess power: {avg_excess_power:.3f}kW."
+                    f"{inst.log_prefix} Turning/keeping appliance on to meet minimum runtime as there is some excess power: {(avg_excess_power/1000):.3f}kW."
                 )
                 return True
 
