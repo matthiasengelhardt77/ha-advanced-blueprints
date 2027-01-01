@@ -1421,7 +1421,7 @@ class PvExcessControl:
         Adjusts the historical power data for export and PV excess based on a given value.
 
         This method modifies the last `appliance_switch_interval` entries in the export and PV excess history
-        by adding the specified value. It ensures export values do not fall below zero.
+        by adding the specified value. 
 
         :param inst: The device instance containing the `appliance_switch_interval` attribute.
         :param value: The numeric value to adjust the history entries by (can be positive or negative).
@@ -1429,11 +1429,12 @@ class PvExcessControl:
         """
         log.debug(f"Adjusting power history by {value}.")
 
-        # Adjust PV export history - Only if zero feed-in is not active
-        if not (PvExcessControl.zero_feed_in):
+        # Adjust PV export history - Only if zero feed-in is not active and only if the battery is not charging (in case of charging, the power would have gone into the battery and can not be seen as export reduction)
+        if not (PvExcessControl.zero_feed_in) and (PvExcessControl.home_battery_level is None or _get_num_state(PvExcessControl.home_battery_level, return_on_error=100) >= PvExcessControl.min_home_battery_level):
             log.debug(f"Export history: {[int(round(x)) for x in PvExcessControl.export_history]}")
             PvExcessControl.export_history[-inst.appliance_switch_interval :] = [
-                max(0, x + value)  # Prevent negative export values
+                # max(0, x + value)  # Prevent negative export values
+                x + value  # Allow negative export values # fix by mengelha on 2025-12-17
                 for x in PvExcessControl.export_history[
                     -inst.appliance_switch_interval :
                 ]
