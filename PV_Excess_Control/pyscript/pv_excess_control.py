@@ -1499,6 +1499,10 @@ class PvExcessControl:
             ).items():
                 inst = e["instance"]
                 if _get_state(inst.appliance_switch) == "on":
+                    # Do not switch off appliances that are currently enforced to meet minimum runtime
+                    if getattr(inst, "enforce_minimum_run", False):
+                        log.debug(f"{inst.log_prefix} Skipping switch off because minimum runtime is enforced.")
+                        continue
                     self.switch_off(inst)
             return True
         else:
