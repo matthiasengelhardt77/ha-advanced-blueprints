@@ -489,7 +489,8 @@ class PvExcessControl:
             inst.current_interval_counter = 0
             inst.switched_on_time = datetime.datetime.now()
             inst.daily_run_time = 0
-            inst.trigger_factory()
+            # Keep a reference, otherwise pyscript >= 3.1.0 does not start the trigger
+            inst.on_time_trigger = inst.trigger_factory()
             PvExcessControl.instances[inst.automation_id] = {
                 "instance": inst,
                 "priority": inst.appliance_priority,
