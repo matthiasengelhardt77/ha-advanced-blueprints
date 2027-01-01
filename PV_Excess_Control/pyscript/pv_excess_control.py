@@ -962,13 +962,13 @@ class PvExcessControl:
                     # Check if we don't have enough excess power and if we aren't trying to meet a minimum run time --> Turn off
                     if (
                         avg_excess_power
-                        < PvExcessControl.min_excess_power
+                        <= PvExcessControl.min_excess_power
                         - allowed_excess_power_consumption
                         and not self._force_minimum_runtime(
                             inst, run_time, appliance_excess_power
                         )
                     ):
-                        if avg_excess_power < PvExcessControl.min_excess_power:
+                        if avg_excess_power <= PvExcessControl.min_excess_power:
                             log.debug(
                                 f"{inst.log_prefix} Average Excess Power ({avg_excess_power} W) is less than minimum excess power "
                                 f"({PvExcessControl.min_excess_power} W)."
