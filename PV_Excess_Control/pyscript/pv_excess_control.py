@@ -1581,7 +1581,7 @@ class PvExcessControl:
             # production for the rest of the day
             # So we want to run if there is any excess power, otherwise we
             # have to run later at night
-            if avg_excess_power > 0:
+            if avg_excess_power > 20: # do not enforce if there is only like 5W (not sure if there is a inaccuracy in calculation of avg_excess_power?)
                 log.debug(
                     f"{inst.log_prefix} Turning/keeping appliance on to meet minimum runtime as there is some excess power: {(avg_excess_power/1000):.3f}kW."
                 )
